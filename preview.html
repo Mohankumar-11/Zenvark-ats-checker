@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zenvark ATS Checker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+    }
+
+    header {
+      background: #4a6cf7;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background: #4a6cf7;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #3a56d4;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .score {
+      font-size: 48px;
+      color: #4a6cf7;
+      font-weight: bold;
+    }
+
+    ul {
+      text-align: left;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>Zenvark ATS Resume Checker</header>
+
+<div class="container">
+  
+  <label>Enter Job Role</label>
+  <input type="text" id="role" placeholder="e.g. Embedded Engineer">
+
+  <label>Paste Resume Text</label>
+  <input type="text" id="resume" placeholder="Paste your resume content">
+
+  <button onclick="analyzeResume()">Check ATS Score</button>
+
+  <div class="result" id="result" style="display:none;">
+    <div class="score" id="score">0</div>
+    <p>ATS Score</p>
+
+    <h3>Suggestions</h3>
+    <ul id="suggestions"></ul>
+  </div>
+
+</div>
+
+<script>
+function analyzeResume() {
+  let resume = document.getElementById("resume").value.toLowerCase();
+  let role = document.getElementById("role").value.toLowerCase();
+
+  let keywords = ["c", "embedded", "pcb", "iot", "microcontroller"];
+  let score = 0;
+  let suggestions = [];
+
+  keywords.forEach(word => {
+    if (resume.includes(word)) {
+      score += 15;
+    } else {
+      suggestions.push("Add keyword: " + word);
+    }
+  });
+
+  if (!resume.includes("experience")) {
+    suggestions.push("Add Experience section");
+  }
+
+  if (!resume.includes("skills")) {
+    suggestions.push("Add Skills section");
+  }
+
+  if (resume.length < 300) {
+    suggestions.push("Increase resume content");
+  }
+
+  if (score > 100) score = 100;
+
+  document.getElementById("score").innerText = score;
+  document.getElementById("result").style.display = "block";
+
+  let list = document.getElementById("suggestions");
+  list.innerHTML = "";
+  suggestions.forEach(s => {
+    let li = document.createElement("li");
+    li.innerText = s;
+    list.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>
